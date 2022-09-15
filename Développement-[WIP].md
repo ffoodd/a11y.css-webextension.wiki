@@ -29,26 +29,28 @@ browser.tabs.query({ active: true, currentWindow: true }).then((tabs) => {
 });
 ```
 
-For instance this will be listened to by the injected content script checkalts.js, which will react accordingly:
+Par exemple, ceci va être écouté par le script de contenu injecté `checkalt.js`, qui réagira en conséquence :
 
 ```javascript
 browser.runtime.onMessage.addListener((message) => {
 	if (message.a11ycss_action && message.a11ycss_action === "checkalts") {
-		// this is where the actions are going to be called
+		// c’est ici que les actions seront appelées
 	}
 });
 ```
 
 
-## Per tab statuses storage
+## Stockage des statuts par onglet
 
-When using the WebExtension, you might need to apply different settings in multiple tabs at the same time. Thus you'll need each tab to remember a11y.css tools's statuses, allowing you to switch tabs and get back without having to refresh your page.
+En utilisant l’extension navigateur, vous pouvez avoir besoin d’appliquer différents réglages à plusieurs onglets en même temps. Ainsi vous aurez besoin que chaque onglet retienne le status des outils d’a11y.css, vous permettant de passer d’un onglet à l’autre sans avoir besoin de rehcarger la page.
 
-This is possible thanks to [Browser Storage](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/storage).
+Ceci est rendu possible grâce à [l’API _Browser Storage_](https://developer.mozilla.org/fr/docs/Mozilla/Add-ons/WebExtensions/API/storage).
 
-### Store status
+### Stocker les statuts
 
-This method is called when clicking on setting's button that triggers activation.
+Cette méthode est appelée au clic sur un bouton de réglage qui déclenche une activation.
+
+
 ```javascript
 function storeTextSpacingStatus(strStatus) {
 	// Get current tab ID
@@ -97,11 +99,12 @@ function textSpacingOnload() {
 textSpacingOnload();
 ```
 
-### Clean statuses
+### Nettoyer les status
 
-Whenever you start your browser up again, or update a tab's location (to a new URL), settings' statuses need to be cleaned away.
+Dès que vous redémarrez votre navigateur ou changez la localisation d’un onglet (vers une nouvelle URL), le statut des réglages doit être nettoyé.
 
-That's what a `main.js` file in the `background` folder is meant for:
+C’est ce à quoi sert le fichier `main.js` dans le répertoire `background` :
+
 ```javascript
 function unsetStatuses(tabId, changeInfo, tabInfo) {
     if (changeInfo.url) {

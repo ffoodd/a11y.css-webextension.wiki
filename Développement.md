@@ -1,4 +1,4 @@
-## FOrganisation des fichiers
+## Organisation des fichiers
 
 Les scripts sont placés dans `webextension/scripts/` et organisés comme suit :
 

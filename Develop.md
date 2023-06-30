@@ -1,5 +1,7 @@
 ## Debugging storage
 
+If you find yourself struggling with storage, here's a little trick to log storage changes.
+
 ```javascript
 // @note Debugging storage
 // @see https://developer.chrome.com/docs/extensions/reference/storage/#synchronous-response-to-storage-updates

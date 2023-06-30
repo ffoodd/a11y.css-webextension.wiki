@@ -3,15 +3,14 @@
 The scripts are in `webextension/scripts/` and are organised as follow:
 
 ```
-scripts                   Main folder for scripts
+scripts/                  Main folder for scripts
+├── constants.js          Constants for browsers
+├── locales.js            All strings
+├── utils.js              What it says on the cover: utilities
+├── [all other JS]        One script per functionality
 |
-|-* constants.js          Constants for browsers
-|-* locales.js            All strings
-|-* utils.js              What it says on the cover: utilities
-|-* [all other JS]        One script per functionality
-|
-|-- injected              Content scripts
-|-- background            Background scripts
+├── injected              Content scripts
+├── background            Background scripts
 ```
 
 

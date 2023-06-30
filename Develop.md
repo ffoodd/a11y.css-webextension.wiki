@@ -1,36 +1,3 @@
-## File organisation
-
-The scripts are in `webextension/scripts/` and organised as follow:
-
-```
-popup/
-├── popup.js
-├── index.html
-├── popup.css
-|
-scripts/
-├── init.js
-├── option.js
-├── reporter.js
-├── setting.js
-├── switch.js
-|
-├── injected/
-│   ├── alt.js
-│   ├── alt.css
-|
-├── background/
-│   ├── main.js
-|
-├── _locales/
-│   ├── en/messages.json
-│   ├── es/messages.json
-│   ├── fr/messages.json
-│   ├── gr/messages.json
-│   ├── pl/messages.json
-│   ├── ru/messages.json
-```
-
 ## Debugging storage
 
 ```javascript
